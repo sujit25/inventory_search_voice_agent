@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventory - Sahayak</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1c1f24}
+header{background:#14213d;color:#fff;padding:12px 20px;display:flex;gap:16px;align-items:center}
+header a{color:#cfe0ff;text-decoration:none;font-size:14px}
+main{padding:20px;max-width:1100px;margin:auto}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid #dde1e7}
+th,td{padding:8px 10px;border-bottom:1px solid #eceff3;text-align:left;font-size:14px}
+th{background:#eef1f5}td input{width:64px;padding:4px}
+.cell small{color:#6b7280;display:block;font-size:11px}
+.low{background:#fff4f2}.ok{color:#116b3a}.msg{margin:10px 0;font-size:14px;min-height:20px}
+fieldset{background:#fff;border:1px solid #dde1e7;margin:16px 0;padding:12px}
+fieldset input,fieldset select{padding:6px;margin:3px 6px 3px 0}
+button{padding:6px 12px;border:0;border-radius:4px;background:#2b59c3;color:#fff;cursor:pointer}
+</style></head><body>
+<header><strong>Inventory</strong><a href="/">Floor assistant</a><a href="/docs">API docs</a>
+<span style="flex:1"></span><label style="font-size:13px">API key (if set) <input id="key" type="password" style="width:110px"></label></header>
+<main>
+<p>Set the on-hand units per location and press Save. Changes are written to the database straight away, so you can then ask the voice assistant, for example "Kothrud mein 1.5 ton AC hai?". Reserved units are held for customers and cannot be taken below.</p>
+<div class="msg" id="msg"></div>
+<table id="t"></table>
+<fieldset><legend>Add a new product</legend>
+<input id="sku" placeholder="SKU e.g. CN-AC15-4S"><input id="name" placeholder="Name" size="34">
+<input id="cat" placeholder="category (ac, tv, ...)" size="14"><input id="price" type="number" placeholder="Price" style="width:90px">
+<input id="mrp" type="number" placeholder="MRP" style="width:90px">
+<input id="attrs" placeholder='details JSON e.g. {"capacity":1.5,"stars":4}' size="34">
+<button onclick="addProduct()">Add product</button></fieldset>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const H=()=>({'Content-Type':'application/json',...($('key').value?{'X-API-Key':$('key').value}:{})});
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').style.color=bad?'#b3261e':'#116b3a'};
+let locs=[];
+async function load(){
+  const r=await fetch('/api/v1/inventory',{headers:H()});
+  if(!r.ok){say('Could not load inventory ('+r.status+'). Check the API key.',1);return}
+  const d=await r.json();locs=d.locations;
+  let h='<tr><th>Product</th>'+locs.map(l=>`<th>${l.name}</th>`).join('')+'</tr>';
+  for(const p of d.products){
+    h+=`<tr><td>${p.name}<small style="display:block;color:#6b7280">${p.sku} - Rs ${p.price.toLocaleString('en-IN')}</small></td>`;
+    for(const l of locs){
+      const s=p.stock[l.code]||{on_hand:0,reserved:0,available:0};
+      h+=`<td class="cell ${s.available<=0?'low':''}"><input type="number" min="0" value="${s.on_hand}" id="i-${p.sku}-${l.code}">
+      <button onclick="save('${p.sku}','${l.code}')">Save</button><small>reserved ${s.reserved}, available ${s.available}</small></td>`;
+    }
+    h+='</tr>';
+  }
+  $('t').innerHTML=h;
+}
+async function save(sku,loc){
+  const v=parseInt($(`i-${sku}-${loc}`).value,10);
+  if(isNaN(v)||v<0){say('Enter a whole number, 0 or more.',1);return}
+  const r=await fetch(`/api/v1/stock/${sku}/${loc}`,{method:'PUT',headers:H(),body:JSON.stringify({on_hand:v})});
+  const d=await r.json();
+  r.ok?say(`Saved: ${sku} at ${loc} = ${v} on hand.`):say(d.detail||'Save failed',1);load();
+}
+async function addProduct(){
+  let attrs={};try{attrs=$('attrs').value?JSON.parse($('attrs').value):{}}catch(e){say('Details must be valid JSON.',1);return}
+  const b={sku:$('sku').value,name:$('name').value,category:$('cat').value,price:+$('price').value,mrp:+$('mrp').value,attrs};
+  if(!b.sku||!b.name||!b.category||!(b.price>0)||!(b.mrp>0)){say('Fill SKU, name, category, price and MRP.',1);return}
+  const r=await fetch('/api/v1/products',{method:'POST',headers:H(),body:JSON.stringify(b)});
+  const d=await r.json();
+  if(r.ok){say(`Added ${d.sku}. Set its stock in the table.`);['sku','name','cat','price','mrp','attrs'].forEach(i=>$(i).value='');load()}
+  else say(typeof d.detail==='string'?d.detail:'Check the fields.',1);
+}
+load();
+</script></body></html>

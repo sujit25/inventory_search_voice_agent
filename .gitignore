@@ -1,0 +1,4 @@
+data/store.db
+.env
+.venv/
+__pycache__/

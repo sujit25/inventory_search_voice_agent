@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahayak - store voice assistant</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14181f;--mut:#5b6573;--line:#e3e6ec;--acc:#0b6b5d;--acc2:#e7f4f1;--warn:#b45309;--warn2:#fef3e2;--bad:#b42318;--bad2:#fdecea;--ok:#15803d;--ok2:#e8f6ed;--user:#e9eef9}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:18px;margin:0;font-weight:650}
+.sub{color:var(--mut);font-size:13px}
+.sp{flex:1}
+.pill{padding:3px 10px;border-radius:99px;font-size:12px;background:var(--line);color:var(--mut)}
+.pill.on{background:var(--ok2);color:var(--ok)}
+.pill.err{background:var(--bad2);color:var(--bad)}
+nav{display:flex;gap:4px;padding:10px 20px 0}
+nav button{border:0;background:transparent;padding:8px 14px;font:inherit;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent}
+nav button.act{color:var(--ink);border-color:var(--acc);font-weight:600}
+main{padding:16px 20px 28px;max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:600}
+#chat{height:380px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.b{max-width:88%;padding:8px 12px;border-radius:12px;white-space:pre-wrap}
+.b.user{align-self:flex-end;background:var(--user)}
+.b.model{align-self:flex-start;background:var(--acc2)}
+.b.sys{align-self:center;background:transparent;color:var(--mut);font-size:13px}
+.b.cut::after{content:" (interrupted)";color:var(--mut);font-size:12px}
+.controls{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+button.btn{font:inherit;border:1px solid var(--line);background:var(--card);padding:9px 14px;border-radius:10px;cursor:pointer}
+button.btn:hover{background:var(--bg)}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+button.primary:hover{background:#095a4e}
+button.btn:disabled{opacity:.45;cursor:default}
+button.mic{width:64px;height:64px;border-radius:50%;font-size:22px;padding:0}
+button.mic.live{background:var(--bad);border-color:var(--bad);color:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,35,24,.35)}70%{box-shadow:0 0 0 14px rgba(180,35,24,0)}100%{box-shadow:0 0 0 0 rgba(180,35,24,0)}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:7px 12px;font:inherit;cursor:pointer;color:var(--mut)}
+.seg button.act{background:var(--acc2);color:var(--acc);font-weight:600}
+.row{display:flex;gap:8px;margin-top:10px}
+input[type=text]{flex:1;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{font-size:12.5px;padding:4px 10px;border:1px solid var(--line);background:var(--bg);border-radius:99px;cursor:pointer;color:var(--ink)}
+.chip:hover{background:var(--acc2)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--bg);border-radius:10px;padding:10px 12px}
+.tile .v{font-size:22px;font-weight:650}
+.tile .l{font-size:12px;color:var(--mut)}
+#pending{display:none;border-color:#f5c26b;background:var(--warn2);margin-bottom:16px}
+#pending .sum{font-weight:600;margin:4px 0 10px}
+#pending .btns{display:flex;gap:8px}
+.act-list{max-height:250px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.ai{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.ai .t{display:flex;gap:8px;align-items:center;font-weight:600}
+.ai .ms{margin-left:auto;color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums}
+.ai pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-word;color:var(--mut);font:12px/1.4 ui-monospace,Menlo,monospace}
+.ai.done{background:var(--ok2);border-color:#bfe3cb}
+.src{display:inline-flex;gap:6px;align-items:center;font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);margin:3px 4px 0 0;background:#fff}
+.src.current{border-color:#bfe3cb;background:var(--ok2)}
+.src.expired,.src.superseded{border-color:#f3c3be;background:var(--bad2);color:var(--bad)}
+.src.upcoming{background:var(--warn2)}
+.banner{display:none;background:var(--bad2);color:var(--bad);padding:10px 14px;border-radius:10px;margin-bottom:12px}
+#cam{display:none;margin-top:10px}
+#cam video{width:240px;border-radius:10px;background:#000}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:12px}
+.bar{height:10px;background:var(--acc);border-radius:5px}
+.hint{color:var(--mut);font-size:12.5px;margin-top:8px}
+#view-dash{display:none}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:900px){.dgrid{grid-template-columns:repeat(2,1fr)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Sahayak</h1><div class="sub">Voice assistant for store floor staff (demo with synthetic data)</div></div>
+  <div class="sp"></div>
+  <span id="status" class="pill">Not connected</span>
+</header>
+<nav>
+  <button id="tab-floor" class="act">Floor assistant</button>
+  <button id="tab-dash">Manager dashboard</button>
+</nav>
+<main>
+<div class="banner" id="banner"></div>
+
+<section id="view-floor">
+  <div id="pending" class="card">
+    <h2>Confirm action</h2>
+    <div class="sum" id="pending-sum"></div>
+    <div class="btns">
+      <button class="btn primary" id="btn-confirm">Confirm</button>
+      <button class="btn" id="btn-cancel">Cancel</button>
+      <span class="hint">You can also say "haan" / "yes".</span>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>Conversation</h2>
+      <div id="chat"></div>
+      <div class="controls">
+        <button id="mic" class="btn mic" title="Start / stop microphone" disabled>&#127908;</button>
+        <button id="ptt" class="btn" style="display:none;padding:14px 20px">Hold to talk (Space)</button>
+        <div class="seg" id="modeSeg">
+          <button data-m="auto" class="act">Open mic</button>
+          <button data-m="ptt">Push to talk</button>
+        </div>
+        <button class="btn" id="btn-connect">Connect</button>
+        <button class="btn" id="btn-cam" disabled>Show product</button>
+      </div>
+      <div id="cam"><video id="vid" autoplay playsinline muted></video><div><button class="btn" id="btn-snap">Send this photo</button></div></div>
+      <div class="row"><input type="text" id="txt" placeholder="Type instead of speaking (for quiet testing)"><button class="btn" id="btn-send" disabled>Send</button></div>
+      <div class="chips" id="chips"></div>
+      <div class="hint">Use headphones or a headset mic to avoid the assistant hearing itself. In a noisy store, Push to talk is the most reliable mode.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card">
+        <h2>Response time</h2>
+        <div class="tiles">
+          <div class="tile"><div class="v" id="t-last">-</div><div class="l">last (ms)</div></div>
+          <div class="tile"><div class="v" id="t-avg">-</div><div class="l">average (ms)</div></div>
+          <div class="tile"><div class="v" id="t-tool">-</div><div class="l">last tool (ms)</div></div>
+        </div>
+        <div class="hint">From end of your speech to first audio back. Includes the end-of-speech wait.</div>
+      </div>
+      <div class="card"><h2>Sources used</h2><div id="sources"><span class="hint">Nothing yet.</span></div></div>
+      <div class="card"><h2>Agent activity</h2><div class="act-list" id="acts"><span class="hint">Tool calls appear here.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="view-dash">
+  <div class="dgrid" id="dtiles"></div>
+  <div class="two">
+    <div class="card"><h2>Top missed demand (lost sales)</h2><div id="d-missed"></div><div class="hint">Includes sample history. Live entries are added by the agent.</div></div>
+    <div class="card"><h2>Recent questions</h2><div id="d-questions"></div></div>
+    <div class="card"><h2>Reservations and transfers</h2><div id="d-res"></div></div>
+    <div class="card"><h2>Tickets</h2><div id="d-tix"></div></div>
+  </div>
+  <div class="controls"><a class="btn" href="/inventory" target="_blank" style="text-decoration:none">Inventory page</a> <button class="btn" id="btn-reset">Reset demo data</button><span class="hint" id="d-note"></span></div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

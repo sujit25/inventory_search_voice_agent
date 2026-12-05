@@ -1,0 +1,8 @@
+google-genai>=1.0
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-dotenv>=1.0
+# optional, only for Gemini Enterprise search:
+# google-cloud-discoveryengine
+# dev:
+pytest
