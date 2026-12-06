@@ -63,6 +63,7 @@ class AgentSession:
         self._awaiting_audio = False
         self._last_voice_ts = 0.0
         self._turn_tool_ms = 0
+        self._after_tool = False       # True from a tool response until the model speaks again
 
     # ---- context API used by tools
     def add_sources(self, items):
@@ -157,10 +158,12 @@ class AgentSession:
             self.user_chunks.append((time.time(), t))
             await self.emit(dict(type="transcript", role="user", text=t))
         if sc.output_transcription and sc.output_transcription.text:
+            self._after_tool = False
             await self.emit(dict(type="transcript", role="model", text=sc.output_transcription.text))
         if sc.model_turn:
             for part in sc.model_turn.parts or []:
                 if part.inline_data and part.inline_data.data:
+                    self._after_tool = False
                     data = part.inline_data.data
                     STATE.audio_out_s += len(data) / 48000
                     if self._awaiting_audio:
@@ -170,6 +173,10 @@ class AgentSession:
                         await self.emit(dict(type="latency", ms=ms))
                     await self.emit(data)
         if sc.turn_complete:
+            # The Live API closes the tool-calling turn with its own turn_complete before the spoken
+            # answer starts. Swallow it so clients (and the eval) don't treat the turn as finished.
+            if self._after_tool:
+                return
             await self.emit(dict(type="turn_complete"))
 
     async def _run_tools(self, calls):
@@ -184,6 +191,7 @@ class AgentSession:
                                  sources=[dict(id=s["source_id"], title=s["source_title"], date=s["source_date"],
                                                status=s["status"], section=s["section"]) for s in self.sources]))
             responses.append(types.FunctionResponse(id=fc.id, name=fc.name, response=result))
+        self._after_tool = True
         await self.session.send_tool_response(function_responses=responses)
 
 

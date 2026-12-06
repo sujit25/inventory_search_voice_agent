@@ -1,4 +1,4 @@
-"""Synthetic retail data. All brands, prices and stock are fictional."""
+"""Synthetic retail data. Brand names are real so staff can relate; models, prices and stock are fictional."""
 import os
 from datetime import datetime, date, time
 
@@ -13,19 +13,19 @@ SAME_CITY = {"PUN-KOT": "pune", "PUN-HIN": "pune", "WH-PUN": "pune", "NSK-CRD": 
 
 # cost is internal and must never be returned by a tool (associates cannot see margin)
 PRODUCTS = [
-    dict(sku="CN-AC15-5S", name="CoolNest 1.5 Ton 5-Star Inverter Split AC", category="ac", capacity=1.5, stars=5, price=38990, mrp=52990, cost=31200),
-    dict(sku="CN-AC15-3S", name="CoolNest 1.5 Ton 3-Star Inverter Split AC", category="ac", capacity=1.5, stars=3, price=33490, mrp=46990, cost=27100),
-    dict(sku="CN-AC10-3S", name="CoolNest 1.0 Ton 3-Star Inverter Split AC", category="ac", capacity=1.0, stars=3, price=29990, mrp=41990, cost=24000),
-    dict(sku="CN-AC20-5S", name="CoolNest 2.0 Ton 5-Star Inverter Split AC", category="ac", capacity=2.0, stars=5, price=48990, mrp=66990, cost=39800),
-    dict(sku="HW-AC15-5S", name="HomeWave 1.5 Ton 5-Star Inverter Split AC", category="ac", capacity=1.5, stars=5, price=36990, mrp=49990, cost=30000),
-    dict(sku="VZ-TV55-4K", name="Vizora 55 inch 4K Smart TV", category="tv", size=55, price=42990, mrp=64990, cost=34500),
-    dict(sku="VZ-TV43-FHD", name="Vizora 43 inch Full HD Smart TV", category="tv", size=43, price=24990, mrp=36990, cost=20100),
-    dict(sku="HW-TV50-4K", name="HomeWave 50 inch 4K Smart TV", category="tv", size=50, price=34990, mrp=49990, cost=28400),
-    dict(sku="VZ-TV65-4K", name="Vizora 65 inch 4K Smart TV", category="tv", size=65, price=67990, mrp=99990, cost=55000),
-    dict(sku="HW-RF260-DD", name="HomeWave 260 L Double Door Refrigerator", category="refrigerator", litres=260, price=27990, mrp=36990, cost=22500),
-    dict(sku="CN-RF340-FF", name="CoolNest 340 L Frost Free Refrigerator", category="refrigerator", litres=340, price=35990, mrp=47990, cost=29200),
-    dict(sku="AM-WM8-FL", name="AquaMate 8 kg Front Load Washing Machine", category="washing machine", kg=8, price=31990, mrp=42990, cost=26000),
-    dict(sku="AM-WM7-TL", name="AquaMate 7 kg Top Load Washing Machine", category="washing machine", kg=7, price=19990, mrp=27990, cost=15900),
+    dict(sku="CN-AC15-5S", name="LG 1.5 Ton 5-Star Inverter Split AC", category="ac", capacity=1.5, stars=5, price=38990, mrp=52990, cost=31200),
+    dict(sku="CN-AC15-3S", name="LG 1.5 Ton 3-Star Inverter Split AC", category="ac", capacity=1.5, stars=3, price=33490, mrp=46990, cost=27100),
+    dict(sku="CN-AC10-3S", name="LG 1.0 Ton 3-Star Inverter Split AC", category="ac", capacity=1.0, stars=3, price=29990, mrp=41990, cost=24000),
+    dict(sku="CN-AC20-5S", name="LG 2.0 Ton 5-Star Inverter Split AC", category="ac", capacity=2.0, stars=5, price=48990, mrp=66990, cost=39800),
+    dict(sku="HW-AC15-5S", name="Samsung 1.5 Ton 5-Star Inverter Split AC", category="ac", capacity=1.5, stars=5, price=36990, mrp=49990, cost=30000),
+    dict(sku="VZ-TV55-4K", name="Sony 55 inch 4K Smart TV", category="tv", size=55, price=42990, mrp=64990, cost=34500),
+    dict(sku="VZ-TV43-FHD", name="Sony 43 inch Full HD Smart TV", category="tv", size=43, price=24990, mrp=36990, cost=20100),
+    dict(sku="HW-TV50-4K", name="Samsung 50 inch 4K Smart TV", category="tv", size=50, price=34990, mrp=49990, cost=28400),
+    dict(sku="VZ-TV65-4K", name="Sony 65 inch 4K Smart TV", category="tv", size=65, price=67990, mrp=99990, cost=55000),
+    dict(sku="HW-RF260-DD", name="Samsung 260 L Double Door Refrigerator", category="refrigerator", litres=260, price=27990, mrp=36990, cost=22500),
+    dict(sku="CN-RF340-FF", name="LG 340 L Frost Free Refrigerator", category="refrigerator", litres=340, price=35990, mrp=47990, cost=29200),
+    dict(sku="AM-WM8-FL", name="Whirlpool 8 kg Front Load Washing Machine", category="washing machine", kg=8, price=31990, mrp=42990, cost=26000),
+    dict(sku="AM-WM7-TL", name="Whirlpool 7 kg Top Load Washing Machine", category="washing machine", kg=7, price=19990, mrp=27990, cost=15900),
 ]
 
 STOCK = {  # on-hand units per location

@@ -1,7 +1,7 @@
 ---
 id: MAN-TV-01
 type: manuals
-title: Vizora TV Troubleshooting Guide
+title: Sony TV Troubleshooting Guide
 date: 2026-06-10
 ---
 ## TV does not turn on

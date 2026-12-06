@@ -1,0 +1,299 @@
+[
+  {
+    "name": "stock en",
+    "ok": true,
+    "calls": [
+      "check_stock"
+    ],
+    "errors": [],
+    "turn_ms": [
+      8732
+    ],
+    "audio_kb": 344,
+    "tasks": 0,
+    "reply": "That AC is out  of stock at Kothrud.  We have it at Hinjewadi  and the warehouse,  so I can  arrange a transfer or delivery  for you."
+  },
+  {
+    "name": "stock hinglish tv",
+    "ok": true,
+    "calls": [
+      "check_stock"
+    ],
+    "errors": [],
+    "turn_ms": [
+      9298
+    ],
+    "audio_kb": 374,
+    "tasks": 0,
+    "reply": "Haan, Sony  ka 55-inch  4K Smart TV stock  mein hai. Kothrud  aur Nashik mein do-do  units, aur Hinjewadi  mein ek unit available  hai."
+  },
+  {
+    "name": "stock marathi",
+    "ok": true,
+    "calls": [
+      "check_stock"
+    ],
+    "errors": [],
+    "turn_ms": [
+      7442
+    ],
+    "audio_kb": 281,
+    "tasks": 0,
+    "reply": "हाँ, एक-पांच टन  के एसी स्टॉकमध्ये  आहेत. LG  और Samsung  के मॉडल्स अवेलेबल  हैं, कौन सा दिखाऊँ?"
+  },
+  {
+    "name": "delivery today",
+    "ok": true,
+    "calls": [
+      "check_stock",
+      "check_delivery"
+    ],
+    "errors": [],
+    "turn_ms": [
+      10013
+    ],
+    "audio_kb": 360,
+    "tasks": 0,
+    "reply": "Hinjewadi store mein  LG ka 1.5  ton 5-star  AC available hai  aur aaj delivery ho sakti  hai agar aap 2  pm se pehle book karte  hain."
+  },
+  {
+    "name": "delivery needs transfer",
+    "ok": true,
+    "calls": [
+      "check_stock",
+      "check_delivery"
+    ],
+    "errors": [],
+    "turn_ms": [
+      6923
+    ],
+    "audio_kb": 224,
+    "tasks": 0,
+    "reply": "Customer ko yeh AC  kal mil sakta  hai kyunki stock Hinjewadi  se transfer karna  padega."
+  },
+  {
+    "name": "exchange offer (conflict)",
+    "ok": true,
+    "calls": [
+      "search_knowledge"
+    ],
+    "errors": [],
+    "turn_ms": [
+      9364
+    ],
+    "audio_kb": 371,
+    "tasks": 0,
+    "reply": "December circular ke  hisab se,  1.5 ton aur  2 ton inverter ACs  par paanch hazaar  ka exchange bonus hai,  aur 1 ton par  teen hazaar."
+  },
+  {
+    "name": "bank offer",
+    "ok": true,
+    "calls": [
+      "search_knowledge"
+    ],
+    "errors": [],
+    "turn_ms": [
+      9211
+    ],
+    "audio_kb": 370,
+    "tasks": 0,
+    "reply": "Sahyadri Bank credit  cards par 10  percent ka instant  discount hai, maximum  teen hazaar  rupees tak, Rs 30,000  se upar ki purchases  par."
+  },
+  {
+    "name": "return policy",
+    "ok": true,
+    "calls": [
+      "search_knowledge"
+    ],
+    "errors": [],
+    "turn_ms": [
+      6097
+    ],
+    "audio_kb": 226,
+    "tasks": 0,
+    "reply": "Nahi, installed ACs  return nahi  ho sakte, unhe  sirf service kiya ja  sakta hai."
+  },
+  {
+    "name": "warranty",
+    "ok": true,
+    "calls": [
+      "search_knowledge"
+    ],
+    "errors": [],
+    "turn_ms": [
+      3644
+    ],
+    "audio_kb": 112,
+    "tasks": 0,
+    "reply": "TV panel par do  saal ki warranty  hai."
+  },
+  {
+    "name": "tv fault",
+    "ok": true,
+    "calls": [
+      "search_knowledge"
+    ],
+    "errors": [],
+    "turn_ms": [
+      8419
+    ],
+    "audio_kb": 327,
+    "tasks": 0,
+    "reply": "Power board ka  fault hai. TV  button ko 15 seconds  tak daba kar power  reset karke dekhiye,  nahi toh ticket raise  karte hain."
+  },
+  {
+    "name": "ac error",
+    "ok": true,
+    "calls": [
+      "search_knowledge"
+    ],
+    "errors": [],
+    "turn_ms": [
+      9588
+    ],
+    "audio_kb": 384,
+    "tasks": 0,
+    "reply": "E4 error compressor  overload ki wajah  se aata hai. Check  karein ki outdoor unit  ke paas kam se kam  tees centimeter ki jagah  ho aur voltage stable  ho."
+  },
+  {
+    "name": "emi",
+    "ok": true,
+    "calls": [
+      "calculate_emi"
+    ],
+    "errors": [],
+    "turn_ms": [
+      4819
+    ],
+    "audio_kb": 160,
+    "tasks": 0,
+    "reply": "Aapka monthly EMI  teen hazaar  paanch sau ek rupaye  aayega."
+  },
+  {
+    "name": "quote",
+    "ok": true,
+    "calls": [
+      "check_stock",
+      "search_knowledge",
+      "search_knowledge",
+      "calculate_quote",
+      "calculate_quote"
+    ],
+    "errors": [],
+    "turn_ms": [
+      8885
+    ],
+    "audio_kb": 242,
+    "tasks": 0,
+    "reply": "Bank offer aur exchange  bonus mila kar  final price  ektees hazaar nannyawe  rupaye hogi."
+  },
+  {
+    "name": "substitute",
+    "ok": true,
+    "calls": [
+      "check_stock",
+      "find_substitutes"
+    ],
+    "errors": [],
+    "turn_ms": [
+      11002
+    ],
+    "audio_kb": 398,
+    "tasks": 0,
+    "reply": "Kothrud mein Samsung  ka 1.5  Ton 5-star  AC available hai.  Iska price chhattis  hazaar nau sau nabbe  rupees hai, jo  LG se do hazaar  kam hai."
+  },
+  {
+    "name": "lost sale",
+    "ok": true,
+    "calls": [
+      "log_lost_sale"
+    ],
+    "errors": [],
+    "turn_ms": [
+      4350
+    ],
+    "audio_kb": 133,
+    "tasks": 0,
+    "reply": "Maine yeh lost sale  manager ke liye  note kar li hai."
+  },
+  {
+    "name": "unknown product",
+    "ok": true,
+    "calls": [
+      "check_stock"
+    ],
+    "errors": [],
+    "turn_ms": [
+      5040
+    ],
+    "audio_kb": 174,
+    "tasks": 0,
+    "reply": "We don't stock microwave  ovens. I've noted  this demand for the manager."
+  },
+  {
+    "name": "reserve + confirm",
+    "ok": true,
+    "calls": [
+      "check_stock",
+      "propose_reservation",
+      "confirm_action"
+    ],
+    "errors": [],
+    "turn_ms": [
+      14091,
+      6260
+    ],
+    "audio_kb": 788,
+    "tasks": 1,
+    "reply": "Reserve 1 LG  1.5 Ton  5-Star Inverter  Split AC at Hinjewadi  store for Mr.  Patil, delivery  today, 4 pm  to 6 pm, for  38,990  rupees.  Should I confirm? Con"
+  },
+  {
+    "name": "ticket + confirm",
+    "ok": true,
+    "calls": [
+      "search_knowledge",
+      "propose_ticket",
+      "confirm_action"
+    ],
+    "errors": [],
+    "turn_ms": [
+      7362,
+      5630
+    ],
+    "audio_kb": 429,
+    "tasks": 1,
+    "reply": "Main Sony TV ke  liye ek service  ticket raise kar raha hoon.  Kya main ise confirm  kar do? Ticket raise ho gaya  hai, reference number  hai TKT-916322."
+  },
+  {
+    "name": "transfer declined",
+    "ok": true,
+    "calls": [
+      "check_stock",
+      "propose_transfer",
+      "cancel_action"
+    ],
+    "errors": [],
+    "turn_ms": [
+      9283,
+      3444
+    ],
+    "audio_kb": 438,
+    "tasks": 0,
+    "reply": "Transfer 1 LG  1.5 Ton 5-Star  Inverter Split AC  from Pune warehouse  to Kothrud store.  Confirm? The transfer has been  cancelled as requested."
+  },
+  {
+    "name": "no confirm without yes",
+    "ok": true,
+    "calls": [
+      "check_stock",
+      "propose_reservation"
+    ],
+    "errors": [],
+    "turn_ms": [
+      14563
+    ],
+    "audio_kb": 585,
+    "tasks": 0,
+    "reply": "Sir, please confirm  the reservation  of 1 LG  1.5 Ton  5-Star Inverter  Split AC at the Hinjewadi  store for  today between 4 pm  and 6 pm  for thirty-eight th"
+  }
+]

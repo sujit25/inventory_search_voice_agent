@@ -7,7 +7,7 @@ const PROMPTS = [
   "Yeh 1.5 ton AC stock mein hai kya? Customer Kothrud mein hai, aaj delivery chahiye.",
   "Ruko, exchange offer bhi batao.",
   "Hinjewadi se reserve kar do, 4 se 6 ka slot.",
-  "55 inch Vizora TV on nahi ho raha, red light teen baar blink kar rahi hai.",
+  "55 inch Sony TV on nahi ho raha, red light teen baar blink kar rahi hai.",
   "12 mahine EMI ka kitna aayega agar AC 38,990 ka hai?",
   "Customer ko 1 ton ka 5 star AC chahiye tha, nahi hai.",
 ];

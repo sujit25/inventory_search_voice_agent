@@ -1,7 +1,7 @@
 ---
 id: MAN-AC-02
 type: manuals
-title: CoolNest AC Error Codes and Basic Checks
+title: LG AC Error Codes and Basic Checks
 date: 2026-05-20
 ---
 ## Error E1 indoor sensor fault

@@ -2,7 +2,7 @@
 
 Real-time voice-to-voice agent (Gemini Live API) for electronics store associates. They speak Hindi, Marathi, English or a mix. The agent searches offers, policies, manuals, past tickets and staff chats, checks stock and delivery, calculates EMI and prices in code, and completes actions (reserve stock, transfer stock, raise a ticket) only after a spoken or on-screen confirmation. Missed demand is logged for the manager.
 
-All data (stores, brands, prices, stock, documents) is synthetic.
+All data is synthetic. Brand names (LG, Samsung, Sony, Whirlpool) are real so staff can relate, but the models, prices, stock and documents are made up and not real LG, Samsung, Sony or Whirlpool data.
 
 ## What is tested and what is not
 

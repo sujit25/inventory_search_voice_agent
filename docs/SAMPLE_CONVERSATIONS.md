@@ -12,7 +12,7 @@ Legend: **A** = associate, **S** = Sahayak (agent). Tool calls in `[brackets]`.
 
 **A:** Yeh 1.5 ton AC stock mein hai kya? Customer Kothrud mein hai, aaj delivery chahiye.
 `[check_stock "1.5 ton ac"]` `[check_delivery CN-AC15-5S, Kothrud]`
-**S:** CoolNest 5-star Kothrud mein khatam hai. Hinjewadi mein do hain, par Kothrud tak kal, 6 December, hi pahunchega. Aaj ke liye 3-star CoolNest Kothrud mein hai, 33,490 ka.
+**S:** LG 5-star Kothrud mein khatam hai. Hinjewadi mein do hain, par Kothrud tak kal, 6 December, hi pahunchega. Aaj ke liye 3-star LG Kothrud mein hai, 33,490 ka.
 
 **A:** Ruko, exchange offer bhi batao.  *(interrupts)*
 `[search_knowledge "AC exchange bonus", offers]` -> December circular (current), November circular (superseded)
@@ -20,7 +20,7 @@ Legend: **A** = associate, **S** = Sahayak (agent). Tool calls in `[brackets]`.
 
 **A:** Theek hai, 5-star hi chahiye, kal ke liye Hinjewadi se Kothrud transfer kar do.
 `[propose_transfer CN-AC15-5S, 1, PUN-HIN -> PUN-KOT]`
-**S:** Ek CoolNest 1.5 ton 5-star Hinjewadi store se Kothrud store transfer. Confirm karu?
+**S:** Ek LG 1.5 ton 5-star Hinjewadi store se Kothrud store transfer. Confirm karu?
 
 **A:** Haan.
 `[confirm_action ACT-...]`
@@ -46,7 +46,7 @@ Legend: **A** = associate, **S** = Sahayak (agent). Tool calls in `[brackets]`.
 
 **A:** 4 se 6 ka slot book kar do.
 `[propose_reservation CN-AC15-5S, 1, PUN-HIN, 2026-12-05, 4 pm - 6 pm]`
-**S:** Ek CoolNest 1.5 ton 5-star, Hinjewadi store se, 38,990, aaj 4 se 6. Confirm?
+**S:** Ek LG 1.5 ton 5-star, Hinjewadi store se, 38,990, aaj 4 se 6. Confirm?
 
 **A:** Ho, kar do.
 `[confirm_action]`
@@ -79,7 +79,7 @@ Legend: **A** = associate, **S** = Sahayak (agent). Tool calls in `[brackets]`.
 
 **A:** Customer ko 1 ton ka 5-star AC chahiye.
 `[check_stock "1 ton 5 star ac"]` -> not found
-**S:** 1 ton 5-star humare catalogue mein nahi hai. 1 ton 3-star CoolNest hai, 29,990 ka. Chalega?
+**S:** 1 ton 5-star humare catalogue mein nahi hai. 1 ton 3-star LG hai, 29,990 ka. Chalega?
 
 **A:** Nahi, usko 5-star hi chahiye. Note kar lo.
 `[log_lost_sale "1 ton 5 star AC", no_model]`
@@ -93,13 +93,13 @@ Legend: **A** = associate, **S** = Sahayak (agent). Tool calls in `[brackets]`.
 
 ## 5. TV fault, manual versus past tickets, ticket
 
-**A:** Vizora 55 inch TV on nahi ho raha. Standby light teen baar red blink kar rahi hai.
+**A:** Sony 55 inch TV on nahi ho raha. Standby light teen baar red blink kar rahi hai.
 `[search_knowledge "tv no power red light blinks 3 times"]` -> manual MAN-TV-01, tickets T-1021 and T-1034
 **S:** Manual ke hisaab se teen baar red blink matlab power board ki problem hai. Ek baar doosre socket mein try karo, kyunki ticket T-1034 mein extension board ki problem nikli thi.
 
 **A:** Socket badal ke dekha, kuch nahi hua. Ticket bana do.
 `[propose_ticket product_fault, "55 inch TV no power, red LED 3 blinks", VZ-TV55-4K]`
-**S:** Service ticket, Vizora 55 inch, no power, red light teen baar. Confirm?
+**S:** Service ticket, Sony 55 inch, no power, red light teen baar. Confirm?
 
 **A:** Haan.
 `[confirm_action]`
@@ -133,9 +133,9 @@ Legend: **A** = associate, **S** = Sahayak (agent). Tool calls in `[brackets]`.
 
 ## 7. Confirmation safety
 
-**A:** Warehouse se Kothrud ko ek CoolNest 1.5 ton 5-star transfer karo.
+**A:** Warehouse se Kothrud ko ek LG 1.5 ton 5-star transfer karo.
 `[propose_transfer WH-PUN -> PUN-KOT]`
-**S:** Pune warehouse se Kothrud store, ek CoolNest 1.5 ton 5-star transfer. Confirm?
+**S:** Pune warehouse se Kothrud store, ek LG 1.5 ton 5-star transfer. Confirm?
 
 **A:** Nahi ruko, 3-star chahiye.
 `[cancel_action]`  (no confirm_action call)
@@ -163,7 +163,7 @@ Use the same lines in quiet, store-noise and TV/chatter conditions; log understo
 
 1. Yeh 1.5 ton AC stock mein hai kya? Customer Kothrud mein hai.
 2. Ruko, exchange offer bhi batao.
-3. 55 inch Vizora TV ki panel warranty kitni hai?
+3. 55 inch Sony TV ki panel warranty kitni hai?
 4. Hinjewadi se ek AC reserve kar do, 4 se 6 ka slot.
 5. Haan, kar do.
 6. Nahi ruko, cancel.

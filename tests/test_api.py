@@ -64,7 +64,7 @@ def test_cannot_drop_below_reserved_and_new_product():
     body = dict(sku="CN-AC15-5S", qty=2, location="PUN-HIN", delivery_date="d", delivery_slot="s")
     c.post("/api/v1/reservations", json=body)
     assert c.put("/api/v1/stock/CN-AC15-5S/PUN-HIN", json=dict(on_hand=1)).status_code == 409
-    n = dict(sku="cn-ac10-5s", name="CoolNest 1.0 Ton 5-Star Inverter Split AC", category="ac", price=34990, mrp=47990,
+    n = dict(sku="cn-ac10-5s", name="LG 1.0 Ton 5-Star Inverter Split AC", category="ac", price=34990, mrp=47990,
              attrs=dict(capacity=1.0, stars=5))
     assert c.post("/api/v1/products", json=n).status_code == 201
     assert c.post("/api/v1/products", json=n).status_code == 409
