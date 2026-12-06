@@ -88,6 +88,8 @@ Browsers only allow the mic on HTTPS or localhost; Cloud Run provides HTTPS. The
 
 ## How it works (reference)
 
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system architecture diagram.
+
 ```
 Browser (mic 16 kHz PCM, speaker 24 kHz, UI)
    |  WebSocket /ws  (binary audio + JSON events)
@@ -131,7 +133,7 @@ web/     index.html  app.js  worklet.js
 data/docs/  offers, policy, manuals, tickets, chats (synthetic)
 tests/   test_tools.py  test_bridge.py
 scripts/ eval_live.py
-docs/    SAMPLE_CONVERSATIONS.md
+docs/    ARCHITECTURE.md  SAMPLE_CONVERSATIONS.md
 ```
 
 ## Safety design
